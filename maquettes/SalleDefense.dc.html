@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ShellRange — Salle défensive SIEM</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0F12}
+a{color:#9B6BFF}a:hover{color:#B794FF}
+</style>
+</helmet>
+<div style="min-height:100vh;min-width:1280px;background:#0E0F12;color:#ECEAE3;font-family:Inter,sans-serif;display:flex;flex-direction:column">
+
+<header style="position:sticky;top:0;z-index:20;background:#0E0F12;border-bottom:1px solid #262932"><div style="padding:0 20px;height:64px;display:flex;align-items:center;gap:36px"><a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#ECEAE3"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,10 106,36 60,62 14,36" fill="#B794FF"></polygon><polygon points="14,36 60,62 60,112 14,86" fill="#FF3D5A"></polygon><polygon points="60,62 106,36 106,86 60,112" fill="#4D8DFF"></polygon><path d="M10 14 l14 10 -14 10" transform="matrix(1,0.575,0,1,16,36)" fill="none" stroke="#ECEAE3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 36 h22" transform="matrix(1,-0.575,0,1,60,62)" stroke="#ECEAE3" stroke-width="8" stroke-linecap="round"></path></svg><span style="font-family:Syne,sans-serif;font-weight:800;font-size:21px;letter-spacing:-0.02em">shell<span style="color:#9B6BFF">range</span></span></a><nav aria-label="Navigation principale" style="display:flex;height:100%"><a href="Main.dc.html" style="display:flex;align-items:center;height:100%;padding:0 14px;font-size:15px;text-decoration:none;color:#C9C7C0;border-bottom:2px solid transparent">Accueil</a><a href="Catalogue.dc.html" aria-current="page" style="display:flex;align-items:center;height:100%;padding:0 14px;font-size:15px;text-decoration:none;color:#ECEAE3;font-weight:600;border-bottom:2px solid #9B6BFF">Salles</a><a href="Catalogue.dc.html" style="display:flex;align-items:center;height:100%;padding:0 14px;font-size:15px;text-decoration:none;color:#C9C7C0;border-bottom:2px solid transparent">Parcours</a><a href="Profil.dc.html" style="display:flex;align-items:center;height:100%;padding:0 14px;font-size:15px;text-decoration:none;color:#C9C7C0;border-bottom:2px solid transparent">Classement</a></nav><div style="margin-left:auto;display:flex;align-items:center;gap:10px"><span title="Série en cours" style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#FF7088;border:1px solid #5C2533;background:#1A0F14;border-radius:8px;padding:8px 10px">● série 7 j</span><span title="Expérience totale" style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#C4A8FF;border:1px solid #3B2A5C;background:#17132A;border-radius:8px;padding:8px 10px">1 240 XP</span><a href="Profil.dc.html" aria-label="Mon profil" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:#ECEAE3;border:1px solid #33363F;border-radius:10px;padding:5px 12px 5px 6px;font-size:14px;font-weight:600"><svg width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,10 106,36 60,62 14,36" fill="#B794FF"></polygon><polygon points="14,36 60,62 60,112 14,86" fill="#FF3D5A"></polygon><polygon points="60,62 106,36 106,86 60,112" fill="#4D8DFF"></polygon><path d="M10 14 l14 10 -14 10" transform="matrix(1,0.575,0,1,16,36)" fill="none" stroke="#ECEAE3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 36 h22" transform="matrix(1,-0.575,0,1,60,62)" stroke="#ECEAE3" stroke-width="8" stroke-linecap="round"></path></svg>dan</a></div></div></header>
+<div style="display:flex;gap:24px;align-items:center;padding:12px 20px;border-bottom:1px solid #262932;background:#111215">
+<a href="Catalogue.dc.html" style="color:#9A9DA6;text-decoration:none;font-size:14px;padding:10px 4px">← Salles</a>
+<span style="color:#33363F">/</span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:#0E0F12;background:#4D8DFF;border-radius:6px;padding:4px 8px">DÉFENSIF</span>
+<span style="font-weight:600;font-size:15px">Enquête : la connexion de 3 h du matin</span>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#9A9DA6">
+<div style="width:120px;height:6px;background:#262932;border-radius:99px;overflow:hidden"><div style="width:{{ pourcent }};height:100%;background:#4D8DFF"></div></div>
+<span>{{ progression }}</span>
+</div>
+<div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+<span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#A9C8FF;border:1px solid #24395C;background:#0F1626;border-radius:8px;padding:10px 12px">● Console SOC active · 44:30</span>
+<button type="button" style="font-family:Inter,sans-serif;font-size:14px;color:#FF5C77;background:transparent;border:1px solid #5C2533;border-radius:8px;padding:10px 14px;cursor:pointer">Fermer la console</button>
+</div>
+</div>
+
+<div style="flex:1;display:flex;min-height:0">
+
+<section aria-label="Consignes" style="flex:0 0 440px;box-sizing:border-box;border-right:1px solid #262932;overflow-y:auto;max-height:calc(100vh - 127px);padding:24px 22px 40px">
+<div style="display:flex;gap:16px;align-items:center">
+<svg width="92" height="80" viewBox="30 20 140 120" aria-hidden="true">
+<polygon points="40,95 100,130 100,120 40,85" fill="#15141C" stroke="#24395C"></polygon>
+<polygon points="100,130 160,95 160,85 100,120" fill="#101016" stroke="#24395C"></polygon>
+<polygon points="100,120 160,85 100,50 40,85" fill="#1D1B27" stroke="#24395C"></polygon>
+<path d="M0 0 H50 V30 C50 48 25 60 25 60 C25 60 0 48 0 30 Z" transform="matrix(0.866,-0.5,0,1,73,52)" fill="#2F5FC4"></path>
+<path d="M0 0 H50 V30 C50 48 25 60 25 60 C25 60 0 48 0 30 Z" transform="matrix(0.866,-0.5,0,1,78,55)" fill="#4D8DFF"></path>
+<path d="M13 27 l9 9 l16 -17" transform="matrix(0.866,-0.5,0,1,78,55)" fill="none" stroke="#ECEAE3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#A9C8FF;line-height:1.6">SOC & SIEM<br>SALLE 1 / 7 · DÉBUTANT</div>
+</div>
+<h1 style="font-family:Syne,sans-serif;font-weight:800;font-size:28px;letter-spacing:-0.02em;line-height:1.1;margin:14px 0 0">La connexion de 3 h du matin</h1>
+<p style="font-size:15px;color:#9A9DA6;line-height:1.55;margin:10px 0 0">Tu es analyste au SOC. Une alerte est tombée cette nuit sur <span style="font-family:'JetBrains Mono',monospace;color:#ECEAE3">srv-web-01</span>. À toi de comprendre ce qui s'est passé, avant que l'attaquant ne revienne.</p>
+
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:24px">
+<div style="display:flex;align-items:center;gap:12px;border:1px solid #262932;border-radius:14px;background:#16181D;padding:16px">
+<span style="width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#A9C8FF;color:#0E0F12;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600">✓</span>
+<span style="flex:1;font-weight:600;font-size:15px">Prendre en main la console</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8E919A">terminée</span>
+</div>
+<div style="border:1px solid #2C4A75;border-radius:14px;background:#16181D;padding:16px">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#4D8DFF;color:#0E0F12;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600">2</span>
+<span style="flex:1;font-weight:600;font-size:15px">Reconstituer l'attaque</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8E919A">en cours</span>
+</div>
+<p style="font-size:14px;line-height:1.65;color:#C9C7C0;margin:14px 0 0">Les journaux SSH racontent toute l'histoire. Filtre les événements, repère la répétition anormale, puis ce qui l'a suivie.</p>
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;background:#0A0B0D;border:1px solid #262932;border-radius:8px;padding:10px 12px;margin-top:12px">filtre : sshd</div>
+<sc-for list="{{ questions }}" as="q" hint-placeholder-count="3">
+<div style="margin-top:16px">
+<label for="{{ q.id }}" style="display:block;font-size:14px;margin-bottom:8px">{{ q.label }}</label>
+<div style="display:flex;gap:8px">
+<input id="{{ q.id }}" value="{{ q.valeur }}" onChange="{{ q.onInput }}" placeholder="{{ q.format }}" style="flex:1;min-width:0;font-family:'JetBrains Mono',monospace;font-size:14px;background:#0E0F12;color:#ECEAE3;border:1px solid {{ q.bord }};border-radius:10px;padding:12px;outline:none">
+<button type="button" onClick="{{ q.valider }}" style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;border:0;border-radius:10px;padding:0 16px;cursor:pointer;background:{{ q.boutonFond }};color:#0E0F12">{{ q.boutonTexte }}</button>
+</div>
+<sc-if value="{{ q.faux }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#FF5C77;margin-top:6px">Pas encore. Regarde les lignes juste avant et après l'alerte.</div></sc-if>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:12px;border:1px solid #262932;border-radius:14px;background:#16181D;padding:16px">
+<span style="width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#262932;color:#8E919A;font-family:'JetBrains Mono',monospace;font-size:13px">—</span>
+<span style="flex:1;font-weight:600;font-size:15px;color:#8E919A">Contenir et rédiger le rapport</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8E919A">verrouillée</span>
+</div>
+</div>
+</section>
+
+<section aria-label="Console SIEM" style="flex:1;min-width:0;display:flex;flex-direction:column;background:#0A0B0D;max-height:calc(100vh - 127px);min-height:620px">
+<div style="display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid #262932;background:#111215">
+<span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:#A9C8FF">shellrange-siem</span>
+<label style="flex:1;display:flex;align-items:center;gap:10px;border:1px solid #33363F;border-radius:10px;padding:0 12px;background:#0E0F12">
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#8E919A" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<span style="position:absolute;left:-9999px">Filtrer les journaux</span>
+<input value="{{ filtre }}" onChange="{{ saisirFiltre }}" placeholder="filtrer : ip, utilisateur, service… (essaie sshd)" style="flex:1;background:transparent;border:0;outline:none;color:#ECEAE3;font-family:'JetBrains Mono',monospace;font-size:14px;padding:11px 0">
+</label>
+<span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#8E919A">{{ compte }}</span>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px 18px 0">
+<div style="border:1px solid #262932;border-radius:12px;padding:12px 14px;background:#111215"><div style="font-size:12px;color:#8E919A">Événements (24 h)</div><div style="font-family:Syne,sans-serif;font-weight:800;font-size:26px">1 284</div></div>
+<div style="border:1px solid #5C2533;border-radius:12px;padding:12px 14px;background:#1E1016"><div style="font-size:12px;color:#FF7088">Alertes critiques</div><div style="font-family:Syne,sans-serif;font-weight:800;font-size:26px;color:#FF3D5A">2</div></div>
+<div style="border:1px solid #262932;border-radius:12px;padding:12px 14px;background:#111215"><div style="font-size:12px;color:#8E919A">Hôtes surveillés</div><div style="font-family:Syne,sans-serif;font-weight:800;font-size:26px">4</div></div>
+<div style="border:1px solid #262932;border-radius:12px;padding:12px 14px;background:#111215"><div style="font-size:12px;color:#8E919A">Pic d'activité</div><div style="font-family:Syne,sans-serif;font-weight:800;font-size:26px">03:12</div></div>
+</div>
+
+<div style="display:flex;gap:16px;padding:16px 18px;flex:1;min-height:0">
+<div style="flex:1;min-width:0;border:1px solid #262932;border-radius:12px;overflow:auto;background:#0E0F12">
+<div style="display:grid;grid-template-columns:92px 110px 140px 90px minmax(0,1fr);gap:10px;padding:10px 14px;border-bottom:1px solid #262932;font-family:'JetBrains Mono',monospace;font-size:12px;color:#8E919A;position:sticky;top:0;background:#111215">
+<span>HEURE</span><span>HÔTE</span><span>SOURCE</span><span>NIVEAU</span><span>MESSAGE</span>
+</div>
+<sc-for list="{{ lignes }}" as="l" hint-placeholder-count="12">
+<button type="button" onClick="{{ l.pick }}" style="width:100%;text-align:left;display:grid;grid-template-columns:92px 110px 140px 90px minmax(0,1fr);gap:10px;padding:9px 14px;border:0;border-bottom:1px solid #1A1C22;background:{{ l.fond }};color:#C9C7C0;font-family:'JetBrains Mono',monospace;font-size:12.5px;cursor:pointer">
+<span>{{ l.heure }}</span><span>{{ l.hote }}</span><span style="color:{{ l.ipCouleur }}">{{ l.ip }}</span><span style="color:{{ l.nivCouleur }}">{{ l.niveau }}</span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ l.msg }}</span>
+</button>
+</sc-for>
+</div>
+<aside style="flex:0 0 280px;border:1px solid #262932;border-radius:12px;background:#111215;padding:16px;font-size:13px;display:flex;flex-direction:column;gap:10px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8E919A">DÉTAIL DE L'ÉVÉNEMENT</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;color:#ECEAE3;white-space:pre-wrap;word-break:break-all">{{ detail }}</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+<button type="button" style="font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:#0E0F12;background:#4D8DFF;border:0;border-radius:8px;padding:11px;cursor:pointer">Marquer comme preuve</button>
+<button type="button" style="font-family:Inter,sans-serif;font-size:13px;color:#FF7088;background:transparent;border:1px solid #5C2533;border-radius:8px;padding:11px;cursor:pointer">Bloquer cette IP</button>
+</div>
+</aside>
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { filtre: '', choisi: 9, rep: { q1: '', q2: '', q3: '' }, ok: {} };
+    this.attendus = { q1: '185.220.101.42', q2: '6', q3: 'backup' };
+    const ip = '185.220.101.42';
+    const L = [['02:58:04', 'srv-web-01', '10.8.0.20', 'info', 'nginx: GET /index.html 200']];
+    L.push(['03:00:00', 'srv-db-01', 'localhost', 'info', 'CRON[2211]: (root) CMD (sauvegarde.sh)']);
+    for (let i = 0; i < 6; i++) L.push(['03:12:0' + (i + 1), 'srv-web-01', ip, 'warn', 'sshd[3301]: Failed password for backup from ' + ip + ' port 5' + (2210 + i) + ' ssh2']);
+    L.push(['03:12:09', 'srv-web-01', ip, 'warn', 'sshd[3301]: Accepted password for backup from ' + ip + ' port 52217 ssh2']);
+    L.push(['03:12:31', 'srv-web-01', ip, 'critique', 'sudo: backup : TTY=pts/0 ; USER=root ; COMMAND=/bin/bash']);
+    L.push(['03:13:02', 'srv-web-01', ip, 'critique', 'useradd[3390]: new user: name=support2, UID=0']);
+    L.push(['07:45:10', 'srv-web-01', '10.8.0.14', 'info', 'sshd[4102]: Accepted publickey for dan from 10.8.0.14']);
+    L.push(['08:02:33', 'srv-mail', '10.8.0.31', 'info', 'postfix/smtpd: connect from intranet']);
+    this.journal = L.map((x, i) => ({ id: i, heure: x[0], hote: x[1], ip: x[2], niveau: x[3], msg: x[4] }));
+  }
+  renderVals() {
+    const s = this.state;
+    const f = s.filtre.trim().toLowerCase();
+    const vis = this.journal.filter((l) => !f || (l.heure + ' ' + l.hote + ' ' + l.ip + ' ' + l.niveau + ' ' + l.msg).toLowerCase().includes(f));
+    const nc = { info: '#8E919A', warn: '#A9C8FF', critique: '#FF3D5A' };
+    const lignes = vis.map((l) => ({
+      ...l, nivCouleur: nc[l.niveau], ipCouleur: l.ip.startsWith('185.') ? '#FF7088' : '#C9C7C0',
+      fond: s.choisi === l.id ? '#14213A' : l.niveau === 'critique' ? '#1A0F14' : 'transparent',
+      pick: () => this.setState({ choisi: l.id })
+    }));
+    const c = this.journal[s.choisi];
+    const qDef = [
+      { id: 'q1', label: 'Quelle IP a tenté de se connecter en boucle ?', format: 'x.x.x.x' },
+      { id: 'q2', label: 'Combien d’échecs avant la connexion réussie ?', format: 'un nombre' },
+      { id: 'q3', label: 'Quel compte a été compromis ?', format: 'nom du compte' }
+    ];
+    const questions = qDef.map((q) => {
+      const r = s.ok[q.id];
+      return {
+        ...q, valeur: s.rep[q.id], faux: r === false,
+        bord: r === true ? '#A9C8FF' : r === false ? '#FF5C77' : '#33363F',
+        boutonFond: r === true ? '#A9C8FF' : '#4D8DFF', boutonTexte: r === true ? '✓ Juste' : 'Valider',
+        onInput: (e) => this.setState({ rep: { ...s.rep, [q.id]: e.target.value } }),
+        valider: () => this.setState({ ok: { ...s.ok, [q.id]: (s.rep[q.id] || '').trim().toLowerCase() === this.attendus[q.id] } })
+      };
+    });
+    const fini = qDef.every((q) => s.ok[q.id] === true);
+    const faites = fini ? 2 : 1;
+    return {
+      questions, lignes, filtre: s.filtre,
+      compte: vis.length + ' / ' + this.journal.length + ' événements',
+      saisirFiltre: (e) => this.setState({ filtre: e.target.value }),
+      detail: 'heure   ' + c.heure + '\nhôte    ' + c.hote + '\nsource  ' + c.ip + '\nniveau  ' + c.niveau + '\n\n' + c.msg,
+      progression: faites + ' / 3 tâches', pourcent: Math.round(faites / 3 * 100) + '%'
+    };
+  }
+}
+</script>
+</body>
+</html>

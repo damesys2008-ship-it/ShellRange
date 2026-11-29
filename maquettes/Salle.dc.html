@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ShellRange — Salle Nmap</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0F12}
+a{color:#9B6BFF}a:hover{color:#B794FF}
+@keyframes blink{50%{opacity:0}}
+.cur{animation:blink 1s steps(1) infinite}
+</style>
+</helmet>
+<div style="min-height:100vh;min-width:1280px;background:#0E0F12;color:#ECEAE3;font-family:Inter,sans-serif;display:flex;flex-direction:column">
+
+<header style="position:sticky;top:0;z-index:20;background:#0E0F12;border-bottom:1px solid #262932"><div style="padding:0 20px;height:64px;display:flex;align-items:center;gap:36px"><a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#ECEAE3"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,10 106,36 60,62 14,36" fill="#B794FF"></polygon><polygon points="14,36 60,62 60,112 14,86" fill="#FF3D5A"></polygon><polygon points="60,62 106,36 106,86 60,112" fill="#4D8DFF"></polygon><path d="M10 14 l14 10 -14 10" transform="matrix(1,0.575,0,1,16,36)" fill="none" stroke="#ECEAE3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 36 h22" transform="matrix(1,-0.575,0,1,60,62)" stroke="#ECEAE3" stroke-width="8" stroke-linecap="round"></path></svg><span style="font-family:Syne,sans-serif;font-weight:800;font-size:21px;letter-spacing:-0.02em">shell<span style="color:#9B6BFF">range</span></span></a><nav aria-label="Navigation principale" style="display:flex;height:100%"><a href="Main.dc.html" style="display:flex;align-items:center;height:100%;padding:0 14px;font-size:15px;text-decoration:none;color:#C9C7C0;border-bottom:2px solid transparent">Accueil</a><a href="Catalogue.dc.html" aria-current="page" style="display:flex;align-items:center;height:100%;padding:0 14px;font-size:15px;text-decoration:none;color:#ECEAE3;font-weight:600;border-bottom:2px solid #9B6BFF">Salles</a><a href="Catalogue.dc.html" style="display:flex;align-items:center;height:100%;padding:0 14px;font-size:15px;text-decoration:none;color:#C9C7C0;border-bottom:2px solid transparent">Parcours</a><a href="Profil.dc.html" style="display:flex;align-items:center;height:100%;padding:0 14px;font-size:15px;text-decoration:none;color:#C9C7C0;border-bottom:2px solid transparent">Classement</a></nav><div style="margin-left:auto;display:flex;align-items:center;gap:10px"><span title="Série en cours" style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#FF7088;border:1px solid #5C2533;background:#1A0F14;border-radius:8px;padding:8px 10px">● série 7 j</span><span title="Expérience totale" style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#C4A8FF;border:1px solid #3B2A5C;background:#17132A;border-radius:8px;padding:8px 10px">1 240 XP</span><a href="Profil.dc.html" aria-label="Mon profil" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:#ECEAE3;border:1px solid #33363F;border-radius:10px;padding:5px 12px 5px 6px;font-size:14px;font-weight:600"><svg width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,10 106,36 60,62 14,36" fill="#B794FF"></polygon><polygon points="14,36 60,62 60,112 14,86" fill="#FF3D5A"></polygon><polygon points="60,62 106,36 106,86 60,112" fill="#4D8DFF"></polygon><path d="M10 14 l14 10 -14 10" transform="matrix(1,0.575,0,1,16,36)" fill="none" stroke="#ECEAE3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 36 h22" transform="matrix(1,-0.575,0,1,60,62)" stroke="#ECEAE3" stroke-width="8" stroke-linecap="round"></path></svg>dan</a></div></div></header>
+<div style="display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;padding:12px 20px;border-bottom:1px solid #262932;background:#111215">
+<a href="Catalogue.dc.html" style="color:#9A9DA6;text-decoration:none;font-size:14px;padding:10px 4px">← Salles</a>
+<span style="color:#33363F">/</span>
+<span style="font-weight:600;font-size:15px">Nmap : cartographier un réseau</span>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#9A9DA6">
+<div style="width:120px;height:6px;background:#262932;border-radius:99px;overflow:hidden"><div style="width:{{ pourcent }};height:100%;background:#9B6BFF"></div></div>
+<span>{{ progression }}</span>
+</div>
+<div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#C4A8FF;border:1px solid #3B2A5C;background:#1A1426;border-radius:8px;padding:10px 12px">● Machine active · 58:12</span>
+<button type="button" style="font-family:Inter,sans-serif;font-size:14px;color:#ECEAE3;background:transparent;border:1px solid #33363F;border-radius:8px;padding:10px 14px;cursor:pointer">+1 h</button>
+<button type="button" style="font-family:Inter,sans-serif;font-size:14px;color:#FF5C77;background:transparent;border:1px solid #5C2533;border-radius:8px;padding:10px 14px;cursor:pointer">Arrêter la machine</button>
+</div>
+</div>
+
+<div style="flex:1;display:flex;flex-wrap:wrap;min-height:0">
+
+<section aria-label="Consignes" style="flex:1 1 420px;max-width:100%;box-sizing:border-box;border-right:1px solid #262932;overflow-y:auto;max-height:calc(100vh - 127px);padding:24px 22px 40px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#9B6BFF">RÉSEAU & NMAP · SALLE 2 / 6 · DÉBUTANT</div>
+<h1 style="font-family:Syne,sans-serif;font-weight:800;font-size:30px;letter-spacing:-0.02em;line-height:1.1;margin:10px 0 0">Nmap : cartographier un réseau</h1>
+<p style="font-size:15px;color:#9A9DA6;line-height:1.55;margin:10px 0 0">Avant d'attaquer, on observe. Tu vas découvrir ce qui tourne sur la cible sans jamais y entrer.</p>
+
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:24px">
+<sc-for list="{{ taches }}" as="t" hint-placeholder-count="5">
+<div style="border:1px solid {{ t.bord }};border-radius:14px;background:#16181D;overflow:hidden">
+<button type="button" onClick="{{ t.toggle }}" aria-expanded="{{ t.ouvertAria }}" style="width:100%;display:flex;align-items:center;gap:12px;background:transparent;border:0;color:#ECEAE3;padding:16px;cursor:pointer;text-align:left;font-family:Inter,sans-serif">
+<span style="width:28px;height:28px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;background:{{ t.pastilleFond }};color:{{ t.pastilleTexte }}">{{ t.icone }}</span>
+<span style="flex:1;font-weight:600;font-size:15px;color:{{ t.couleurTitre }}">{{ t.titre }}</span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8E919A">{{ t.etat }}</span>
+</button>
+<sc-if value="{{ t.ouvert }}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 16px 18px;border-top:1px solid #262932">
+<p style="font-size:14px;line-height:1.65;color:#C9C7C0;margin:14px 0 0;white-space:pre-line">{{ t.texte }}</p>
+<sc-if value="{{ t.code }}" hint-placeholder-val="{{ false }}">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;background:#0A0B0D;border:1px solid #262932;border-radius:8px;padding:10px 12px;margin-top:12px;color:#ECEAE3">{{ t.code }}</div>
+</sc-if>
+<sc-for list="{{ t.questions }}" as="q" hint-placeholder-count="3">
+<div style="margin-top:16px">
+<label for="{{ q.id }}" style="display:block;font-size:14px;color:#ECEAE3;margin-bottom:8px">{{ q.label }}</label>
+<div style="display:flex;gap:8px">
+<input id="{{ q.id }}" value="{{ q.valeur }}" onChange="{{ q.onInput }}" placeholder="{{ q.format }}" style="flex:1;min-width:0;font-family:'JetBrains Mono',monospace;font-size:14px;background:#0E0F12;color:#ECEAE3;border:1px solid {{ q.bord }};border-radius:10px;padding:12px;outline:none">
+<button type="button" onClick="{{ q.valider }}" style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;border:0;border-radius:10px;padding:0 16px;cursor:pointer;background:{{ q.boutonFond }};color:#0E0F12">{{ q.boutonTexte }}</button>
+</div>
+<sc-if value="{{ q.faux }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#FF5C77;margin-top:6px">Pas encore. Relis la sortie du terminal.</div></sc-if>
+</div>
+</sc-for>
+<sc-if value="{{ t.aIndice }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ basculerIndice }}" style="margin-top:16px;font-family:Inter,sans-serif;font-size:13px;color:#C4A8FF;background:transparent;border:1px dashed #3B2A5C;border-radius:8px;padding:10px 12px;cursor:pointer">{{ texteBoutonIndice }}</button>
+<sc-if value="{{ indice }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:13px;line-height:1.55;color:#C9C7C0;background:#1A1426;border:1px solid #3B2A5C;border-radius:8px;padding:12px;margin-top:8px">Indice : l'option <code style="font-family:'JetBrains Mono',monospace;color:#C4A8FF">-sV</code> demande à nmap d'interroger chaque port ouvert pour deviner le service et sa version.</div>
+</sc-if>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section aria-label="Machine virtuelle" style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;background:#0A0B0D;max-height:calc(100vh - 127px);min-height:620px">
+<div role="tablist" aria-label="Vues de la machine" style="display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid #262932;background:#111215">
+<sc-for list="{{ onglets }}" as="o" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{ o.actifAria }}" onClick="{{ o.pick }}" style="cursor:pointer;{{ o.style }}">{{ o.label }}</button>
+</sc-for>
+<span style="margin-left:auto;align-self:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#8E919A;padding-bottom:8px">attaquant · shellrange-kali</span>
+</div>
+
+<sc-if value="{{ vueTerminal }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;overflow-y:auto;padding:18px 22px;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.7">
+<sc-for list="{{ lignes }}" as="l" hint-placeholder-count="6">
+<div style="white-space:pre-wrap;color:{{ l.c }}">{{ l.t }}</div>
+</sc-for>
+<div style="display:flex;align-items:center;gap:8px">
+<span style="color:#FF3D5A;white-space:nowrap">dan@shellrange<span style="color:#ECEAE3">:</span><span style="color:#C4A8FF">~</span><span style="color:#ECEAE3">$</span></span>
+<label for="cmd" style="position:absolute;left:-9999px">Commande</label>
+<input id="cmd" value="{{ cmd }}" onChange="{{ saisirCmd }}" onKeyDown="{{ toucheCmd }}" autocomplete="off" spellcheck="false" placeholder="tape help puis Entrée" style="flex:1;min-width:0;background:transparent;border:0;outline:none;color:#ECEAE3;font-family:'JetBrains Mono',monospace;font-size:14px;padding:6px 0">
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ vueBureau }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;position:relative;background:#14161B;padding:28px;display:grid;grid-template-columns:repeat(auto-fill,96px);grid-auto-rows:110px;gap:12px;align-content:start">
+<sc-for list="{{ icones }}" as="i" hint-placeholder-count="5">
+<button type="button" onClick="{{ ouvrirTerminal }}" style="background:transparent;border:0;color:#ECEAE3;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;font-family:Inter,sans-serif;font-size:13px">
+<span style="width:56px;height:56px;border-radius:14px;background:{{ i.fond }};display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:600;color:#0E0F12;font-size:16px">{{ i.glyphe }}</span>{{ i.nom }}
+</button>
+</sc-for>
+<div style="position:absolute;right:24px;bottom:24px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#5C5F68">shellrange-kali · bureau XFCE (aperçu)</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ vueNotes }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;padding:18px 22px;display:flex;flex-direction:column;gap:8px">
+<label for="notes" style="font-size:13px;color:#9A9DA6">Tes notes pour cette salle (gardées sur ton compte)</label>
+<textarea id="notes" style="flex:1;min-height:300px;background:#111215;border:1px solid #262932;border-radius:10px;color:#ECEAE3;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.6;padding:14px;resize:none">- cible : 10.10.42.7
+- ports ouverts : ?
+- à creuser : le 8080</textarea>
+</div>
+</sc-if>
+
+<div style="display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:12px 18px;border-top:1px solid #262932;background:#111215;font-family:'JetBrains Mono',monospace;font-size:13px;color:#9A9DA6">
+<span>cible <span style="color:#FF3D5A">10.10.42.7</span></span>
+<span>ta machine <span style="color:#C4A8FF">10.8.0.14</span></span>
+<span style="margin-left:auto">réseau isolé · aucune sortie internet</span>
+<button type="button" style="font-family:Inter,sans-serif;font-size:13px;color:#ECEAE3;background:transparent;border:1px solid #33363F;border-radius:8px;padding:10px 12px;cursor:pointer">Réinitialiser la cible</button>
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = {
+      ouverte: 2, onglet: 'terminal', indice: false, cmd: '',
+      rep: { q1: '', q2: '', q3: '' }, ok: {},
+      lignes: [
+        { t: 'ShellRange Kali — machine d’attaque prête.', c: '#C4A8FF' },
+        { t: 'Tape help pour voir les commandes disponibles.', c: '#8E919A' }
+      ]
+    };
+    this.attendus = { q1: '3', q2: 'http-proxy', q3: '-sv' };
+  }
+  executer(brut) {
+    const cmd = brut.trim();
+    const sortie = [{ t: 'dan@shellrange:~$ ' + cmd, c: '#ECEAE3' }];
+    const ajout = (t, c) => sortie.push({ t, c: c || '#C9C7C0' });
+    if (cmd === 'clear') { this.setState({ lignes: [], cmd: '' }); return; }
+    if (cmd === '') { /* rien */ }
+    else if (cmd === 'help') ajout('Commandes : help, whoami, ls, cat notes.txt, ping <ip>, nmap [options] <ip>, clear');
+    else if (cmd === 'whoami') ajout('dan');
+    else if (cmd === 'ls') ajout('notes.txt   outils/   wordlists/');
+    else if (cmd === 'cat notes.txt') ajout('Cible : 10.10.42.7 — commence par un scan des ports.');
+    else if (cmd.startsWith('ping')) {
+      if (cmd.includes('10.10.42.7')) { ajout('64 bytes from 10.10.42.7: icmp_seq=1 ttl=64 time=0.41 ms'); ajout('64 bytes from 10.10.42.7: icmp_seq=2 ttl=64 time=0.38 ms'); }
+      else ajout('ping: hôte injoignable (réseau isolé)', '#FF5C77');
+    }
+    else if (cmd.startsWith('nmap')) {
+      if (!cmd.includes('10.10.42.7')) ajout('nmap : précise la cible, par exemple 10.10.42.7', '#FF5C77');
+      else {
+        const v = cmd.includes('-sV');
+        ajout('Starting Nmap 7.95 ( https://nmap.org )');
+        ajout('Nmap scan report for 10.10.42.7');
+        ajout(v ? 'PORT     STATE SERVICE    VERSION' : 'PORT     STATE SERVICE');
+        ajout('22/tcp   open  ssh' + (v ? '        OpenSSH 9.2p1 Debian' : ''));
+        ajout('80/tcp   open  http' + (v ? '       Apache httpd 2.4.57' : ''));
+        ajout('8080/tcp open  http-proxy' + (v ? ' (version inconnue)' : ''));
+        ajout('Nmap done: 1 IP address (1 host up) scanned in 6.12 seconds', '#C4A8FF');
+      }
+    }
+    else ajout('commande introuvable : ' + cmd.split(' ')[0] + ' (tape help)', '#FF5C77');
+    this.setState({ lignes: this.state.lignes.concat(sortie), cmd: '' });
+  }
+  renderVals() {
+    const s = this.state;
+    const qDef = [
+      { id: 'q1', label: 'Combien de ports TCP sont ouverts sur la cible ?', format: 'un nombre' },
+      { id: 'q2', label: 'Quel service nmap détecte-t-il sur le port 8080 ?', format: 'nom du service' },
+      { id: 'q3', label: 'Quelle option de nmap détecte les versions des services ?', format: '-xX' }
+    ];
+    const questions = qDef.map((q) => {
+      const r = s.ok[q.id];
+      return {
+        ...q, valeur: s.rep[q.id], faux: r === false,
+        bord: r === true ? '#C4A8FF' : r === false ? '#FF5C77' : '#33363F',
+        boutonFond: r === true ? '#C4A8FF' : '#9B6BFF', boutonTexte: r === true ? '✓ Juste' : 'Valider',
+        onInput: (e) => this.setState({ rep: { ...s.rep, [q.id]: e.target.value } }),
+        valider: () => {
+          const juste = (s.rep[q.id] || '').trim().toLowerCase() === this.attendus[q.id];
+          this.setState({ ok: { ...s.ok, [q.id]: juste } });
+        }
+      };
+    });
+    const t2fini = qDef.every((q) => s.ok[q.id] === true);
+    const def = [
+      { n: 1, titre: 'Préparer le terrain', fait: true, texte: 'Démarre la machine en haut à droite, puis vérifie que la cible répond.', code: 'ping 10.10.42.7', questions: [] },
+      { n: 2, titre: 'Scanner les ports', fait: t2fini, texte: 'Un port ouvert, c’est une porte. Lance un scan pour les compter, puis ajoute la détection de services.\nLes réponses sont dans la sortie du terminal.', code: 'nmap -sV 10.10.42.7', questions, indice: true },
+      { n: 3, titre: 'Identifier le système', bloque: !t2fini, texte: 'Utilise l’option -O pour deviner le système d’exploitation de la cible.', code: 'nmap -O 10.10.42.7', questions: [] },
+      { n: 4, titre: 'Les scripts NSE', bloque: true, texte: '', questions: [] },
+      { n: 5, titre: 'Flag final', bloque: true, texte: '', questions: [] }
+    ];
+    const faites = def.filter((t) => t.fait).length;
+    const taches = def.map((t) => {
+      const ouvert = s.ouverte === t.n && !t.bloque;
+      return {
+        titre: t.titre, texte: t.texte, code: t.code || '', questions: t.questions, aIndice: !!t.indice,
+        ouvert, ouvertAria: ouvert ? 'true' : 'false',
+        icone: t.fait ? '✓' : t.bloque ? '—' : String(t.n),
+        etat: t.fait ? 'terminée' : t.bloque ? 'verrouillée' : 'en cours',
+        pastilleFond: t.fait ? '#C4A8FF' : t.bloque ? '#262932' : '#9B6BFF',
+        pastilleTexte: t.bloque ? '#8E919A' : '#0E0F12',
+        couleurTitre: t.bloque ? '#8E919A' : '#ECEAE3',
+        bord: ouvert ? '#4A2A5C' : '#262932',
+        toggle: () => { if (!t.bloque) this.setState({ ouverte: s.ouverte === t.n ? 0 : t.n }); }
+      };
+    });
+    const ongletBase = 'font-family:Inter,sans-serif;font-size:14px;border:0;border-radius:8px 8px 0 0;padding:12px 16px;cursor:pointer;';
+    const onglets = [['terminal', 'Terminal'], ['bureau', 'Bureau'], ['notes', 'Notes']].map(([id, label]) => ({
+      label, actifAria: s.onglet === id ? 'true' : 'false',
+      style: ongletBase + (s.onglet === id ? 'background:#0A0B0D;color:#ECEAE3;font-weight:600' : 'background:transparent;color:#9A9DA6'),
+      pick: () => this.setState({ onglet: id })
+    }));
+    return {
+      taches, onglets, lignes: s.lignes, cmd: s.cmd,
+      progression: faites + ' / 5 tâches', pourcent: (faites * 20) + '%',
+      indice: s.indice, texteBoutonIndice: s.indice ? 'Masquer l’indice' : 'Débloquer un indice (−10 pts)',
+      basculerIndice: () => this.setState({ indice: !s.indice }),
+      vueTerminal: s.onglet === 'terminal', vueBureau: s.onglet === 'bureau', vueNotes: s.onglet === 'notes',
+      saisirCmd: (e) => this.setState({ cmd: e.target.value }),
+      toucheCmd: (e) => { if (e.key === 'Enter') this.executer(e.target.value); },
+      ouvrirTerminal: () => this.setState({ onglet: 'terminal' }),
+      icones: [
+        { nom: 'Terminal', glyphe: '>_', fond: '#9B6BFF' },
+        { nom: 'Navigateur', glyphe: 'www', fond: '#C4A8FF' },
+        { nom: 'Fichiers', glyphe: '/', fond: '#C9C7C0' },
+        { nom: 'Wordlists', glyphe: 'txt', fond: '#FF5C77' },
+        { nom: 'Burp (bientôt)', glyphe: '{ }', fond: '#5C5F68' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
