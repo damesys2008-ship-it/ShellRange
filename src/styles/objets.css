@@ -1,0 +1,74 @@
+/* Logo et objets 3D isométriques (voir src/components/logo.js et iso.js). */
+
+/* ----- Logo ----- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mot {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: -0.02em;
+  color: var(--texte, #eceae3);
+}
+
+.logo-mot-fin {
+  color: var(--violet, #9b6bff);
+}
+
+/* ----- Objets 3D ----- */
+.iso {
+  display: block;
+  flex: none;
+}
+
+/* Lévitation : l'objet monte de 12 px puis redescend, en boucle. */
+.iso-levite {
+  animation-name: iso-flotter;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.iso-levite--lent {
+  animation-duration: 6s;
+}
+
+.iso-levite--moyen {
+  animation-duration: 5s;
+}
+
+.iso-levite--rapide {
+  animation-duration: 4s;
+}
+
+/* Délais négatifs : l'animation démarre déjà « en cours », les objets ne montent pas ensemble. */
+.iso-decale-1 {
+  animation-delay: -1.5s;
+}
+
+.iso-decale-2 {
+  animation-delay: -3s;
+}
+
+.iso-decale-3 {
+  animation-delay: -4.5s;
+}
+
+@keyframes iso-flotter {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iso-levite {
+    animation: none;
+  }
+}
