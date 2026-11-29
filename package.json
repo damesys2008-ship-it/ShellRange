@@ -1,0 +1,15 @@
+{
+  "name": "shellrange",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serveur-dev.js",
+    "test:unit": "node --test \"tests/unit/**/*.test.js\"",
+    "test:e2e": "node node_modules/@playwright/test/cli.js test --reporter=line",
+    "test": "npm run test:unit && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

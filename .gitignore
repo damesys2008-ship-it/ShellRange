@@ -1,0 +1,8 @@
+prive/
+node_modules/
+.equipe/
+.remember/
+test-results/
+playwright-report/
+*.log
+Thumbs.db
