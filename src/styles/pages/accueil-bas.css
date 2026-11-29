@@ -1,0 +1,386 @@
+/* Bas de l'accueil : Deux camps, Comment ça marche, parcours, bandeau légal, appel à l'action.
+   Mesures prises dans maquettes/Main.dc.html (lignes 116 à 228). */
+
+/* ---------- Titres et surtitres communs aux sections ---------- */
+
+.titre-section {
+  margin: 14px 0 0;
+  font-family: var(--police-titre);
+  font-size: clamp(38px, 5vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.titre-section--etroit {
+  max-width: 800px;
+}
+
+/* Contraste 3,9:1 sur --fond : acceptable car texte large (60 px). */
+.titre-section__suite {
+  color: var(--texte-attenue);
+}
+
+/* ---------- Deux camps ---------- */
+
+.camps {
+  padding-top: 110px;
+}
+
+.camps__cartes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 48px;
+}
+
+.camp-carte {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 32px;
+  border: 1px solid;
+  border-radius: 20px;
+}
+
+.camp-carte--rouge {
+  background: var(--rouge-fond);
+  border-color: var(--rouge-bord);
+}
+
+.camp-carte--bleu {
+  background: var(--bleu-fond);
+  border-color: var(--bleu-bord);
+}
+
+.camp-carte__contenu {
+  flex: 1;
+  min-width: 0;
+}
+
+.camp-carte__etiquette {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--fond);
+  font-family: var(--police-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.camp-carte__etiquette--rouge {
+  background: var(--rouge);
+}
+
+.camp-carte__etiquette--bleu {
+  background: var(--bleu);
+}
+
+.camp-carte__titre {
+  margin: 14px 0 0;
+  font-family: var(--police-titre);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.camp-carte__texte {
+  margin: 12px 0 0;
+  color: var(--texte-2);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.camp-carte__mots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--police-mono);
+  font-size: 12px;
+}
+
+.camp-carte__mot {
+  padding: 6px 9px;
+  border: 1px solid;
+  border-radius: 6px;
+}
+
+.camp-carte__mot--rouge {
+  border-color: var(--rouge-bord);
+  color: var(--rouge-clair);
+}
+
+.camp-carte__mot--bleu {
+  border-color: var(--bleu-bord);
+  color: var(--bleu-pale);
+}
+
+.camp-carte__bouton {
+  margin-top: 22px;
+  padding: 14px 20px;
+  border-radius: 12px;
+}
+
+/* Bandeau « rouge + bleu = violet » */
+.purple {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0 0;
+  padding: 18px 24px;
+  border: 1px solid var(--ligne);
+  border-radius: 14px;
+  color: var(--texte-2);
+  font-size: 15px;
+}
+
+.purple__carre {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.purple__carre--rouge {
+  background: var(--rouge);
+}
+
+.purple__carre--bleu {
+  background: var(--bleu);
+}
+
+.purple__carre--violet {
+  background: var(--violet);
+}
+
+.purple__symbole {
+  color: var(--texte-faible);
+  font-family: var(--police-mono);
+}
+
+.purple__rang {
+  color: var(--violet-clair);
+}
+
+/* ---------- Comment ça marche ---------- */
+
+.etapes {
+  padding-top: 110px;
+  padding-bottom: 40px;
+}
+
+.etapes__cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 56px;
+}
+
+.etape {
+  padding: 28px;
+  border-radius: 16px;
+}
+
+/* Numéro décoratif (aria-hidden), d'où son faible contraste. */
+.etape__numero {
+  color: var(--chiffre-fantome);
+  font-family: var(--police-titre);
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.etape__titre {
+  margin: 20px 0 0;
+  font-family: var(--police-titre);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.etape__texte {
+  margin: 10px 0 0;
+  color: var(--texte-doux);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ---------- Parcours ---------- */
+
+.parcours {
+  padding-top: 90px;
+  padding-bottom: 40px;
+}
+
+.parcours__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.parcours__tous {
+  padding: 12px 0;
+  color: var(--texte);
+  font-size: 15px;
+}
+
+.parcours__cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 44px;
+}
+
+.parcours-carte {
+  display: block;
+  box-sizing: border-box;
+  min-height: 220px;
+  padding: 24px;
+  border: 1px solid var(--ligne);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--texte);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.parcours-carte:hover {
+  border-color: var(--ligne-forte);
+}
+
+.parcours-carte__niveau,
+.parcours-carte__duree {
+  display: block;
+  font-family: var(--police-mono);
+  font-size: 12px;
+}
+
+.parcours-carte__niveau--violet {
+  color: var(--violet-pale);
+}
+
+.parcours-carte__niveau--rouge {
+  color: var(--rouge-clair);
+}
+
+.parcours-carte__niveau--bleu {
+  color: var(--bleu-clair);
+}
+
+.parcours-carte__nom {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--police-titre);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.parcours-carte__description {
+  display: block;
+  margin-top: 10px;
+  color: var(--texte-doux);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.parcours-carte__duree {
+  margin-top: 18px;
+  color: var(--texte-faible);
+}
+
+/* ---------- Bandeau légal ---------- */
+
+.legal {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.legal__cadre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 32px;
+  border: 1px dashed var(--ligne-pointillee);
+  border-radius: 16px;
+}
+
+.legal__icone {
+  flex: none;
+  color: var(--violet-pale);
+}
+
+.legal__texte {
+  flex: 1;
+  min-width: 260px;
+}
+
+.legal__titre {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+.legal__description {
+  margin: 4px 0 0;
+  color: var(--texte-doux);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* ---------- Appel à l'action ---------- */
+
+.appel {
+  padding-top: 40px;
+  padding-bottom: 120px;
+}
+
+.appel__bloc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 64px 48px;
+  border-radius: 24px;
+  background: var(--violet);
+  color: var(--fond);
+}
+
+.appel__titre {
+  max-width: 700px;
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.appel__bouton {
+  padding: 18px 28px;
+  border-radius: 12px;
+  background: var(--fond);
+  color: var(--texte);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.appel__bouton:hover {
+  background: var(--terminal);
+  color: var(--texte);
+}
+
+/* Sur fond violet, l'anneau violet du focus serait invisible : anneau sombre. */
+.appel__bouton:focus-visible {
+  outline-color: var(--fond);
+  outline-offset: 3px;
+}

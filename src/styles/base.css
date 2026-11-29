@@ -1,0 +1,178 @@
+/* Base du site : polices locales, reset léger, texte, titres, liens, focus, accessibilité. */
+
+/* Ajouts hors cahier §3.1 : valeurs des maquettes et polices (tokens.css reste la copie du §3.1). */
+:root {
+  --violet-moyen: #7B4DEB;
+  --violet-fond-2: #1A1426;       /* pastille du surtitre du héros */
+  --fond-3: #121317;              /* bandeau d'atouts */
+  --texte-3: #B4B2AB;             /* sous-titre du héros */
+  --texte-attenue: #6E717A;       /* 2e ligne des grands titres (3,9:1, texte large uniquement) */
+  --chiffre-fantome: #2C2F38;     /* gros numéros décoratifs (aria-hidden) */
+  --ligne-pointillee: #3A3D47;    /* bordure du bandeau légal */
+  --socle-gauche: #15141C;        /* socle des objets 3D */
+  --socle-droite: #101016;
+  --socle-dessus: #1D1B27;
+
+  /* Polices (chargées dans base.css) */
+  --police-titre: 'Syne', sans-serif;
+  --police-texte: 'Inter', sans-serif;
+  --police-mono: 'JetBrains Mono', monospace;
+}
+
+/* ---------- Polices (fichiers dans src/assets/fonts, licences dans LICENCES.md) ---------- */
+@font-face {
+  font-family: 'Syne';
+  font-weight: 700;
+  font-display: swap;
+  src: url('/src/assets/fonts/syne-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Syne';
+  font-weight: 800;
+  font-display: swap;
+  src: url('/src/assets/fonts/syne-800.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/src/assets/fonts/inter-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-weight: 500;
+  font-display: swap;
+  src: url('/src/assets/fonts/inter-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-weight: 600;
+  font-display: swap;
+  src: url('/src/assets/fonts/inter-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/src/assets/fonts/jetbrains-mono-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 600;
+  font-display: swap;
+  src: url('/src/assets/fonts/jetbrains-mono-600.woff2') format('woff2');
+}
+
+/* ---------- Reset léger ----------
+   Pas de « box-sizing: border-box » global : comme dans les maquettes, une largeur
+   (max-width) désigne le contenu. Les composants qui veulent l'autre mode le disent. */
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Largeur minimale du site : sous 1280 px la page défile horizontalement. */
+.application {
+  min-width: 1280px;
+}
+
+/* ---------- Titres : Syne, interlettrage serré ---------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Liens ---------- */
+a {
+  color: var(--violet);
+}
+
+a:hover {
+  color: var(--violet-clair);
+}
+
+/* ---------- Focus clavier : anneau violet bien visible ---------- */
+:focus-visible {
+  outline: 2px solid var(--violet-clair);
+  outline-offset: 2px;
+}
+
+/* ---------- Accessibilité ---------- */
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Lien « Aller au contenu » : caché hors écran, il apparaît quand il reçoit le focus. */
+.lien-evitement {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--violet);
+  color: var(--fond);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.lien-evitement:focus {
+  transform: translateY(0);
+}
+
+.lien-evitement:hover {
+  color: var(--fond);
+}
+
+/* ---------- Mouvement réduit : plus aucune animation ni transition ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

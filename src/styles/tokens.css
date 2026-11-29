@@ -1,0 +1,41 @@
+/* Variables de la charte graphique (cahier des charges §3.1, copie à l'identique). */
+:root {
+  /* Fond et surfaces */
+  --fond: #0E0F12;
+  --fond-2: #111215;      /* barres latérales, en-têtes */
+  --surface: #16181D;     /* cartes */
+  --surface-active: #1D1F25;
+  --terminal: #0A0B0D;
+  --ligne: #262932;
+  --ligne-forte: #33363F;
+
+  /* Texte */
+  --texte: #ECEAE3;
+  --texte-2: #C9C7C0;
+  --texte-doux: #9A9DA6;
+  --texte-faible: #8E919A;
+
+  /* Violet : marque + "les deux camps" */
+  --violet: #9B6BFF;
+  --violet-clair: #B794FF;
+  --violet-pale: #C4A8FF;
+  --violet-fonce: #5A32B8;
+  --violet-fond: #17132A;
+  --violet-bord: #3B2A5C;
+
+  /* Rouge : offensif */
+  --rouge: #FF3D5A;
+  --rouge-clair: #FF7088;
+  --rouge-doux: #FF5C77;
+  --rouge-fonce: #C42642;
+  --rouge-fond: #1A0F14;
+  --rouge-bord: #5C2533;
+
+  /* Bleu : défensif */
+  --bleu: #4D8DFF;
+  --bleu-clair: #8AB6FF;
+  --bleu-pale: #A9C8FF;
+  --bleu-fonce: #2F5FC4;
+  --bleu-fond: #0F1626;
+  --bleu-bord: #24395C;
+}
