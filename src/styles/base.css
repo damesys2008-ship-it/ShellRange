@@ -100,11 +100,6 @@ textarea {
   font: inherit;
 }
 
-/* Largeur minimale du site : sous 1280 px la page défile horizontalement. */
-.application {
-  min-width: 1280px;
-}
-
 /* ---------- Titres : Syne, interlettrage serré ---------- */
 h1,
 h2,

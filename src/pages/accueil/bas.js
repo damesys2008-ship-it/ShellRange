@@ -3,90 +3,16 @@
 import { creer } from '../../components/dom.js';
 import { creerSvg } from '../../components/svg.js';
 import { PALETTES, creerServeurFissure, creerBouclier } from '../../components/iso.js';
+import { CAMPS, ETAPES, PARCOURS, BANDEAU_LEGAL, APPEL_A_ACTION } from './donnees-bas.js';
 
 const TAILLE_OBJET_CAMP = 170;
 
-const CAMPS = [
-  {
-    couleur: 'rouge',
-    etiquette: 'OFFENSIF · RED TEAM',
-    titre: ['Pense comme', 'un attaquant.'],
-    texte: "Reconnaissance, exploitation, escalade de privilèges : trouve la faille avant les vrais pirates, jusqu'au flag root.",
-    mots: ['pentest web', 'réseau', 'privesc', 'machines'],
-    bouton: 'Entrer côté attaque →',
-    lien: '/salles?camp=offensif',
-    creerObjet: () =>
-      creerServeurFissure(PALETTES.rouge, { taille: TAILLE_OBJET_CAMP, levitation: 'rapide', decalage: 1 }),
-  },
-  {
-    couleur: 'bleu',
-    etiquette: 'DÉFENSIF · BLUE TEAM',
-    titre: ['Pense comme', 'un analyste.'],
-    texte: "Lire les journaux, repérer l'intrus, enquêter et durcir les systèmes : arrête l'attaque et explique comment elle est arrivée.",
-    mots: ['analyse de logs', 'SOC & SIEM', 'forensic', 'durcissement'],
-    bouton: 'Entrer côté défense →',
-    lien: '/salles?camp=defensif',
-    creerObjet: () => creerBouclier(PALETTES.bleu, { taille: TAILLE_OBJET_CAMP, levitation: 'moyen' }),
-  },
-];
-
-const ETAPES = [
-  {
-    titre: 'Choisis une salle',
-    texte: 'Linux, réseau, web, crypto… chaque salle est un mini-scénario avec un objectif clair et un niveau affiché.',
-  },
-  {
-    titre: 'Démarre la machine',
-    texte: "Un clic, et ta machine d'attaque s'ouvre à droite avec un terminal, un bureau et une cible isolée rien que pour toi.",
-  },
-  {
-    titre: 'Trouve les flags',
-    texte: 'Suis les consignes à gauche, réponds aux questions, valide les flags. Bloqué ? Un indice se débloque, puis la solution.',
-  },
-];
-
-const PARCOURS = [
-  {
-    slug: 'premiers-pas-sous-linux',
-    camp: 'violet',
-    niveau: 'DÉBUTANT · LES DEUX',
-    nom: 'Premiers pas sous Linux',
-    description: 'Le terminal, les fichiers, les droits.',
-    duree: '8 salles · ~6 h',
-  },
-  {
-    slug: 'reseau-et-nmap',
-    camp: 'rouge',
-    niveau: 'OFFENSIF · DÉBUTANT',
-    nom: 'Réseau & Nmap',
-    description: 'Cartographier, scanner, comprendre.',
-    duree: '6 salles · ~5 h',
-  },
-  {
-    slug: 'web-les-grandes-failles',
-    camp: 'rouge',
-    niveau: 'OFFENSIF · INTERMÉDIAIRE',
-    nom: 'Web : les grandes failles',
-    description: 'Injections, XSS, contrôle d’accès.',
-    duree: '10 salles · ~9 h',
-  },
-  {
-    slug: 'soc-et-siem',
-    camp: 'bleu',
-    niveau: 'DÉFENSIF · DÉBUTANT',
-    nom: 'SOC & SIEM',
-    description: 'Surveiller, trier les alertes, enquêter.',
-    duree: '7 salles · ~6 h',
-  },
-  {
-    slug: 'forensic-et-reponse-a-incident',
-    camp: 'bleu',
-    niveau: 'DÉFENSIF · INTERMÉDIAIRE',
-    nom: 'Forensic & réponse à incident',
-    description: 'Reconstituer une attaque, contenir les dégâts.',
-    duree: '6 salles · ~8 h',
-  },
-];
+// Les données ne donnent que le nom de l'objet ; ici on choisit son dessin.
+const CREER_OBJET_DE_CAMP = {
+  'serveur-fissure': (palette) =>
+    creerServeurFissure(palette, { taille: TAILLE_OBJET_CAMP, levitation: 'rapide', decalage: 1 }),
+  bouclier: (palette) => creerBouclier(palette, { taille: TAILLE_OBJET_CAMP, levitation: 'moyen' }),
+};
 
 /** Section « Deux camps » : deux cartes (rouge, bleue) et le bandeau Purple. */
 function creerSectionCamps() {
@@ -109,7 +35,7 @@ function creerSectionCamps() {
 }
 
 function creerCarteCamp(camp) {
-  const objet = camp.creerObjet();
+  const objet = CREER_OBJET_DE_CAMP[camp.objet](PALETTES[camp.couleur]);
   const [ligne1, ligne2] = camp.titre;
   const contenu = creer(
     'div',
@@ -229,10 +155,10 @@ function creerBandeauLegal() {
       creer(
         'div',
         { classe: 'legal__texte' },
-        creer('h2', { classe: 'legal__titre', texte: 'Un terrain de jeu 100 % légal', attributs: { id: 'titre-legal' } }),
+        creer('h2', { classe: 'legal__titre', texte: BANDEAU_LEGAL.titre, attributs: { id: 'titre-legal' } }),
         creer('p', {
           classe: 'legal__description',
-          texte: "Toutes les cibles sont des machines isolées créées pour l'exercice. La règle d'or de ShellRange : on n'attaque jamais un système sans autorisation écrite.",
+          texte: BANDEAU_LEGAL.description,
         }),
       ),
     ),
@@ -270,10 +196,10 @@ function creerAppelAction() {
       { classe: 'appel__bloc' },
       creer('h2', {
         classe: 'appel__titre',
-        texte: "Ta première faille t'attend dans 30 secondes.",
+        texte: APPEL_A_ACTION.titre,
         attributs: { id: 'titre-appel' },
       }),
-      creer('a', { classe: 'appel__bouton', texte: 'Créer mon compte', attributs: { href: '/inscription' } }),
+      creer('a', { classe: 'appel__bouton', texte: APPEL_A_ACTION.bouton, attributs: { href: APPEL_A_ACTION.lien } }),
     ),
   );
 }

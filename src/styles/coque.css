@@ -3,6 +3,7 @@
 /* ---------- Application ---------- */
 .application {
   min-height: 100vh;
+  /* Largeur minimale du site : sous 1280 px la page défile horizontalement. */
   min-width: 1280px;
   /* clip et non hidden : hidden casserait le position: sticky de la barre. */
   overflow-x: clip;

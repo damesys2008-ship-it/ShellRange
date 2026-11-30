@@ -31,11 +31,23 @@
   line-height: 1.2;
 }
 
-.page-texte__paragraphe {
+.page-texte__paragraphe,
+.page-texte__champ {
   margin-top: 14px;
   color: var(--texte-2);
   font-size: 16px;
   line-height: 1.75;
+}
+
+/* Liste de définitions : chaque paire « libellé : valeur » reste sur une ligne, comme un paragraphe. */
+.page-texte__champs {
+  margin: 0;
+}
+
+.page-texte__libelle,
+.page-texte__valeur {
+  display: inline;
+  margin: 0;
 }
 
 .page-texte__colonne a {

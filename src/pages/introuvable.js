@@ -6,6 +6,7 @@ export const titre = 'Page introuvable — ShellRange';
 
 const TAILLE_OBJET = 240;
 
+/** @returns {HTMLElement} La page 404. */
 export function creerPage() {
   return creer('section', { classe: 'introuvable conteneur' },
     creerServeurFissure(PALETTES.rouge, { taille: TAILLE_OBJET }),

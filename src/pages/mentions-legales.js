@@ -7,34 +7,38 @@ export const titre = 'Mentions légales — ShellRange';
 const SECTIONS = [
   {
     titre: 'Éditeur du site',
-    paragraphes: [
-      'Nom : [À COMPLÉTER]',
-      'Statut : [À COMPLÉTER]',
-      'Adresse : [À COMPLÉTER]',
-      'E-mail : [À COMPLÉTER]',
-      'Directeur de la publication : [À COMPLÉTER]',
+    champs: [
+      { libelle: 'Nom', valeur: '[À COMPLÉTER]' },
+      { libelle: 'Statut', valeur: '[À COMPLÉTER]' },
+      { libelle: 'Adresse', valeur: '[À COMPLÉTER]' },
+      { libelle: 'E-mail', valeur: '[À COMPLÉTER]' },
+      { libelle: 'Directeur de la publication', valeur: '[À COMPLÉTER]' },
     ],
   },
   {
     titre: 'Hébergeur',
-    paragraphes: [
-      'Nom : [À COMPLÉTER]',
-      'Adresse : [À COMPLÉTER]',
-      'Contact : [À COMPLÉTER]',
+    champs: [
+      { libelle: 'Nom', valeur: '[À COMPLÉTER]' },
+      { libelle: 'Adresse', valeur: '[À COMPLÉTER]' },
+      { libelle: 'Contact', valeur: '[À COMPLÉTER]' },
     ],
   },
   {
     titre: 'Propriété intellectuelle',
     paragraphes: [
       "Les textes, illustrations et le code de ShellRange sont protégés par le droit d'auteur. Les polices utilisées (Syne, Inter, JetBrains Mono) sont distribuées sous licence SIL Open Font License.",
-      'Licence du code et des contenus : [À COMPLÉTER]',
+    ],
+    champs: [
+      { libelle: 'Licence du code et des contenus', valeur: '[À COMPLÉTER]' },
     ],
   },
   {
     titre: 'Données personnelles',
     paragraphes: [
       "ShellRange ne collecte que les données nécessaires au fonctionnement du site. Le détail (données traitées, finalités, durée de conservation, droits d'accès, de rectification et de suppression) sera précisé lors de la mise en place des comptes.",
-      'Responsable du traitement : [À COMPLÉTER]',
+    ],
+    champs: [
+      { libelle: 'Responsable du traitement', valeur: '[À COMPLÉTER]' },
     ],
   },
   {
