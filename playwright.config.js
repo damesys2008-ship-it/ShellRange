@@ -7,7 +7,6 @@ export default defineConfig({
   reporter: 'line',
   use: {
     baseURL: ADRESSE,
-    viewport: { width: 1440, height: 900 },
   },
   projects: [
     {
