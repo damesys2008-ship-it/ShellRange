@@ -1,0 +1,27 @@
+/* Page 404 */
+.introuvable {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-top: 80px;
+  padding-bottom: 120px;
+  text-align: center;
+}
+
+.introuvable__titre {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.introuvable__texte {
+  max-width: 480px;
+  margin: 0 0 16px;
+  color: var(--texte-doux);
+  font-size: 17px;
+  line-height: 1.6;
+}

@@ -1,0 +1,216 @@
+/* Coque du site : barre de navigation, pied de page, écran « PC uniquement ». */
+
+/* ---------- Application ---------- */
+.application {
+  min-height: 100vh;
+  /* Largeur minimale du site : sous 1280 px la page défile horizontalement. */
+  min-width: 1280px;
+  /* clip et non hidden : hidden casserait le position: sticky de la barre. */
+  overflow-x: clip;
+  background: var(--fond);
+  color: var(--texte);
+}
+
+/* ---------- Barre de navigation ---------- */
+/* Le sticky est posé sur #entete : un élément sticky ne sort pas de la boîte de son parent. */
+#entete {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.navbar {
+  background: var(--fond);
+  border-bottom: 1px solid var(--ligne);
+}
+
+.navbar__interieur {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  height: 64px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 40px;
+  box-sizing: content-box;
+}
+
+.navbar__logo {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.navbar__nav {
+  display: flex;
+  height: 100%;
+}
+
+.navbar__lien {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border-bottom: 2px solid transparent;
+  color: var(--texte-2);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.navbar__lien:hover {
+  color: var(--texte);
+}
+
+.navbar__lien[aria-current="page"] {
+  color: var(--texte);
+  font-weight: 600;
+  border-bottom-color: var(--violet);
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.navbar__connexion {
+  padding: 6px 12px;
+  color: var(--texte);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.navbar .bouton {
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+/* ---------- Menu du profil (version connectée) ---------- */
+.navbar__profil-conteneur {
+  position: relative;
+}
+
+.navbar__profil {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  background: var(--surface);
+  border: 1px solid var(--ligne-forte);
+  border-radius: 10px;
+  color: var(--texte);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.navbar__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 190px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--ligne-forte);
+  border-radius: 12px;
+}
+
+.navbar__menu[hidden] {
+  display: none;
+}
+
+.navbar__entree {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  box-sizing: border-box;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  color: var(--texte-2);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.navbar__entree:hover {
+  background: var(--fond-2);
+  color: var(--texte);
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+  border-top: 1px solid var(--ligne);
+}
+
+.pied__interieur {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px 40px;
+  box-sizing: content-box;
+  color: var(--texte-faible);
+  font-size: 14px;
+}
+
+.pied__signature {
+  margin: 0;
+  font-family: var(--police-mono);
+}
+
+.pied__liens a {
+  color: var(--texte-faible);
+}
+
+.pied__liens a:hover {
+  color: var(--texte);
+}
+
+/* ---------- Écran « PC uniquement » ---------- */
+.ecran-pc {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .application {
+    display: none;
+  }
+
+  .ecran-pc {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    min-height: 100vh;
+    padding: 32px;
+    box-sizing: border-box;
+    background: var(--fond);
+    color: var(--texte);
+    text-align: center;
+  }
+
+  .ecran-pc__titre {
+    max-width: 420px;
+    margin: 0;
+    font-size: 32px;
+    line-height: 1.1;
+  }
+
+  .ecran-pc__texte {
+    max-width: 420px;
+    margin: 0;
+    color: var(--texte-doux);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}

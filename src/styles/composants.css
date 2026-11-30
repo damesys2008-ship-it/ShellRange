@@ -1,0 +1,142 @@
+/* Composants communs. Classes : .conteneur, .conteneur-plein, .bouton (+ --violet, --rouge,
+   --bleu, --contour, --grand), .pastille (+ --violet, --rouge, --bleu, --neutre), .carte, .surtitre.
+   Mesures : maquettes/Main.dc.html (voir .equipe/ressources/references.md). */
+
+/* ---------- Conteneurs ---------- */
+
+/* Contenu de 1240 px + 32 px de marge de chaque côté, comme les sections de la maquette. */
+.conteneur {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-right: 32px;
+  padding-left: 32px;
+}
+
+.conteneur-plein {
+  width: 100%;
+}
+
+/* ---------- Boutons ----------
+   Un bouton plein porte le texte --fond. Contraste calculé (WCAG) :
+   violet 5,42:1 ; rouge 5,54:1 ; bleu 6,00:1 (minimum demandé : 4,5:1). */
+.bouton {
+  display: inline-block;
+  padding: 11px 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.bouton:active {
+  transform: translateY(1px);
+}
+
+.bouton--violet,
+.bouton--rouge,
+.bouton--bleu {
+  color: var(--fond);
+}
+
+.bouton--violet:hover,
+.bouton--rouge:hover,
+.bouton--bleu:hover {
+  color: var(--fond);
+}
+
+.bouton--violet {
+  background: var(--violet);
+}
+
+.bouton--violet:hover {
+  background: var(--violet-clair);
+}
+
+.bouton--rouge {
+  background: var(--rouge);
+}
+
+.bouton--rouge:hover {
+  background: var(--rouge-doux);
+}
+
+.bouton--bleu {
+  background: var(--bleu);
+}
+
+.bouton--bleu:hover {
+  background: var(--bleu-clair);
+}
+
+.bouton--contour {
+  border-color: var(--ligne-forte);
+  background: transparent;
+  color: var(--texte);
+  font-weight: 500;
+}
+
+.bouton--contour:hover {
+  border-color: var(--texte-faible);
+  color: var(--texte);
+}
+
+.bouton--grand {
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+/* ---------- Pastilles ---------- */
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-family: var(--police-mono);
+  font-size: 13px;
+}
+
+.pastille--violet {
+  border-color: var(--violet-bord);
+  background: var(--violet-fond-2);
+  color: var(--violet);
+}
+
+.pastille--rouge {
+  border-color: var(--rouge-bord);
+  background: var(--rouge-fond);
+  color: var(--rouge-clair);
+}
+
+.pastille--bleu {
+  border-color: var(--bleu-bord);
+  background: var(--bleu-fond);
+  color: var(--bleu-pale);
+}
+
+.pastille--neutre {
+  border-color: var(--ligne-forte);
+  background: var(--surface);
+  color: var(--texte-2);
+}
+
+/* ---------- Carte ---------- */
+.carte {
+  border: 1px solid var(--ligne);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+/* ---------- Surtitre : étiquette mono, au-dessus d'un titre ---------- */
+.surtitre {
+  color: var(--violet);
+  font-family: var(--police-mono);
+  font-size: 13px;
+}
